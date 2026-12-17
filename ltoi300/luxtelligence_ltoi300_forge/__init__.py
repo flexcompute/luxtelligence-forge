@@ -1,7 +1,7 @@
 from . import component
 from .technology import ltoi300
 
-__version__ = "2.1.1"
+__version__ = "2.1.2"
 
 component_names = tuple(sorted(n for n in dir(component) if not n.startswith("_")))
 

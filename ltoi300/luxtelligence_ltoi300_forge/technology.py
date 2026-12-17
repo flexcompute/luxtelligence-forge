@@ -148,7 +148,7 @@ def ltoi300(
     v3_mask = pf.MaskSpec((41, 0))
 
     # m1_open = m1_mask - (m2_mask + v2_mask**dilation)
-    full_lt_mask = pf.MaskSpec([(2, 10), (4, 0)], [], "+")
+    full_lt_mask = pf.MaskSpec([(2, 10), (2, 11), (4, 0)], [], "+")
     slab_etch_mask = pf.MaskSpec((3, 11), (3, 10), "-")
 
     extrusion_specs = [
@@ -208,7 +208,7 @@ def ltoi300(
 
     technology = pf.Technology(
         "LTOI300",
-        "2.1.1",
+        "2.1.2",
         layers,
         extrusion_specs,
         {},

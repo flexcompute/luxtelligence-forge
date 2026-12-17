@@ -63,6 +63,15 @@ with smooth boundaries.
 
 ## Changelog
 
+### 2.1.2 - 2026-12-17
+
+- Added the periodic ridge layer (2, 11) to the LT ridge extrusion, so those shapes now show up in the 3D model.
+
+### 2.1.1 - 2026-10-15
+
+- Updated to PhotonForge 2.0.
+- Fixed terminal names (FXC-10279).
+
 ### 2.1.0 - 2026-05-08
 
 - Updated to PDK version 2.1.0.
