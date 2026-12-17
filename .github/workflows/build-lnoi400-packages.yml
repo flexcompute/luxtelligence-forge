@@ -3,7 +3,7 @@ name: LNOI400 Package Builder
 on:
   push:
     tags:
-      - 'v*.*'
+      - 'lnoi400-v*'
   workflow_dispatch:
 
 jobs:
