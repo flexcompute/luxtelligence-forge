@@ -1,4 +1,14 @@
+"""Publish Luxtelligence LNOI400 as a public PDA library, so that it shows in the PhotonForge
+cloud GUI.
+
+    python make_pda_library.py
+
+The library version is the technology version. A version that already exists is not published
+again. Use TIDY3D_PROFILE to choose the environment.
+"""
+
 import shutil
+from pathlib import Path
 
 import photonforge as pf
 from photonforge import pda
@@ -13,7 +23,7 @@ def ignore_cache(path, names):
 def create_library():
     name = "Luxtelligence LNOI400"
     version = lxt.lnoi400().version
-    description ="Luxtelligence LNOI400 PDK"
+    description = "Luxtelligence LNOI400 PDK"
 
     for lib in pda.list_libraries(name):
         if lib["version"] == version:
@@ -21,17 +31,20 @@ def create_library():
             return
 
     print(f"Creating library {name!r} - version {version!r}", flush=True)
+    # Every version is its own project with the same name. PhotonForge 2.3 refuses a second
+    # project with a name you can already see unless it is asked to create one.
     project = pda.create_project(
         name=name,
         description=description,
         visibility="public",
         role="viewer",
         create_template=False,
+        allow_duplicate_name=True,
     )
 
     # Add sources
     shutil.copytree(
-        "./luxtelligence_lnoi400_forge",
+        Path(__file__).parent / "luxtelligence_lnoi400_forge",
         project.module_path / project.module_name,
         dirs_exist_ok=True,
         ignore=ignore_cache,
